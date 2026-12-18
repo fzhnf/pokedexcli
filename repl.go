@@ -14,7 +14,9 @@ type cliCommand struct {
 }
 
 type config struct {
-	commands map[string]cliCommand
+	MapNextURL *string
+	MapPrevURL *string
+	Commands   map[string]cliCommand
 }
 
 func cleanInput(text string) []string {
@@ -34,7 +36,7 @@ func startRepl(cfg *config) {
 			if len(userInput) == 0 {
 				continue
 			}
-			cliCommand, ok := cfg.commands[userInput[0]]
+			cliCommand, ok := cfg.Commands[userInput[0]]
 			if !ok {
 				fmt.Println("Unknown command")
 				continue
