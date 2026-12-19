@@ -5,6 +5,18 @@ import (
 	"strings"
 )
 
+type Pokedex map[string]Pokemon
+
+func (p Pokedex) String() string {
+	var b strings.Builder
+	b.WriteString("Your Pokedex:\n")
+	for _, pokemon := range p {
+		fmt.Fprintf(&b, "  - %s\n", pokemon.Name)
+	}
+
+	return b.String()
+}
+
 type Pokemon struct {
 	ID             int    `json:"id"`
 	Name           string `json:"name"`

@@ -11,7 +11,7 @@ import (
 
 type config struct {
 	commands         map[string]cliCommand
-	pokedex          map[string]pokeapi.Pokemon
+	pokedex          pokeapi.Pokedex
 	pokeapiClient    pokeapi.Client
 	nextLocationsURL *string
 	prevLocationsURL *string
@@ -95,6 +95,11 @@ func getCommands() map[string]cliCommand {
 			name:        "inspect",
 			description: "see details about a Pokemon",
 			callback:    commandInspect,
+		},
+		"pokedex": {
+			name:        "pokedex",
+			description: "track of all the Pokemon you've caught",
+			callback:    commandPokedex,
 		},
 	}
 }
