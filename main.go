@@ -1,24 +1,16 @@
 package main
 
+import (
+	"time"
+	"tangled.org/tima-gutmensch.fzhnf.my.id/pokedexcli/internal/pokeapi"
+)
+
 func main() {
-	cfg := config{
-		Commands: map[string]cliCommand{
-			"exit": {
-				name:        "exit",
-				description: "Exit the Pokedex",
-				callback:    commandExit,
-			},
-			"help": {
-				name:        "help",
-				description: "Displays a help message",
-				callback:    commandHelp,
-			},
-			"map": {
-				name:        "map",
-				description: "display location areas in the pokemon worlds",
-				callback:    commandMap,
-			},
-		},
+	pokeClient := pokeapi.NewClient(5 * time.Second)
+	cfg := &config{
+		commands:      getCommands(),
+		pokeapiClient: pokeClient,
 	}
-	startRepl(&cfg)
+
+	startRepl(cfg)
 }

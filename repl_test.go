@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"testing"
 )
 
@@ -11,35 +10,34 @@ func TestCleanInput(t *testing.T) {
 		expected []string
 	}{
 		{
+			input:    "  ",
+			expected: []string{},
+		},
+		{
+			input:    "  hello  ",
+			expected: []string{"hello"},
+		},
+		{
 			input:    "  hello  world  ",
 			expected: []string{"hello", "world"},
 		},
-
 		{
-			input:    "  jane  doe  ",
-			expected: []string{"jane", "doe"},
+			input:    "  HellO  World  ",
+			expected: []string{"hello", "world"},
 		},
-		// add more cases here
 	}
+
 	for _, c := range cases {
 		actual := cleanInput(c.input)
-		fmt.Println(actual)
-		// Check the length of the actual slice
-		// if they don't match, use t.Errorf and continue to the next case
 		if len(actual) != len(c.expected) {
-
-			t.Errorf("different length between actual:%d and expected:%d", len(actual), len(c.expected))
+			t.Errorf("lengths don't match: '%v' vs '%v'", actual, c.expected)
 			continue
 		}
 		for i := range actual {
 			word := actual[i]
 			expectedWord := c.expected[i]
-			// Check each word in the slice
-			// if they don't match, use t.Errorf to print an error message
-			// and fail the test
 			if word != expectedWord {
-				t.Errorf("unexpected result")
-				continue
+				t.Errorf("cleanInput(%v) == %v, expected %v", c.input, actual, c.expected)
 			}
 		}
 	}
