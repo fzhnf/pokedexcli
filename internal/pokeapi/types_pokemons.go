@@ -1,5 +1,10 @@
 package pokeapi
 
+import (
+	"fmt"
+	"strings"
+)
+
 type Pokemon struct {
 	ID             int    `json:"id"`
 	Name           string `json:"name"`
@@ -179,4 +184,22 @@ type Pokemon struct {
 		} `json:"type"`
 	} `json:"types"`
 	PastTypes []any `json:"past_types"`
+}
+
+func (p Pokemon) String() string {
+	var b strings.Builder
+	fmt.Fprintf(&b, "Name: %s\n", p.Name)
+	fmt.Fprintf(&b, "Height: %d\n", p.Height)
+	fmt.Fprintf(&b, "Weight: %d\n", p.Weight)
+
+	b.WriteString("Stats:\n")
+	for _, s := range p.Stats {
+		fmt.Fprintf(&b, "  -%s: %d\n", s.Stat.Name, s.BaseStat)
+	}
+
+	b.WriteString("Types:\n")
+	for _, t := range p.Types {
+		fmt.Fprintf(&b, "  - %s\n", t.Type.Name)
+	}
+	return b.String()
 }
