@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"strings"
+
 	"tangled.org/tima-gutmensch.fzhnf.my.id/pokedexcli/internal/pokeapi"
 )
 
@@ -19,7 +20,10 @@ func startRepl(cfg *config) {
 	reader := bufio.NewScanner(os.Stdin)
 	for {
 		fmt.Print("Pokedex > ")
-		reader.Scan()
+		if !reader.Scan() {
+			fmt.Println(reader.Err())
+			os.Exit(1)
+		}
 
 		words := cleanInput(reader.Text())
 		if len(words) == 0 {
@@ -30,7 +34,7 @@ func startRepl(cfg *config) {
 
 		command, exists := cfg.commands[commandName]
 		if exists {
-			err := command.callback(cfg)
+			err := command.callback(cfg, words[1:])
 			if err != nil {
 				fmt.Println(err)
 			}
@@ -51,7 +55,7 @@ func cleanInput(text string) []string {
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(*config) error
+	callback    func(*config, []string) error
 }
 
 func getCommands() map[string]cliCommand {
@@ -75,6 +79,11 @@ func getCommands() map[string]cliCommand {
 			name:        "exit",
 			description: "Exit the Pokedex",
 			callback:    commandExit,
+		},
+		"explore": {
+			name:        "explore",
+			description: "Display the names of all Pokémon found in that area",
+			callback:    commandExplore,
 		},
 	}
 }
