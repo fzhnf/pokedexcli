@@ -7,8 +7,8 @@ import (
 	"net/http"
 )
 
-// ExploreLocations -
-func (c *Client) ExploreLocations(location string) (RespDeepLocation, error) {
+// ExploreLocation -
+func (c *Client) ExploreLocation(location string) (RespDeepLocation, error) {
 	url := baseURL + "/location-area/" + location
 	locationBytes, isExist := c.cache.Get(url)
 	if isExist {

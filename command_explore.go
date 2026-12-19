@@ -12,7 +12,7 @@ func commandExplore(cfg *config, args []string) error {
 	}
 	fmt.Printf("Exploring %s... \n", args[0])
 
-	locationsResp, err := cfg.pokeapiClient.ExploreLocations(args[0])
+	locationsResp, err := cfg.pokeapiClient.ExploreLocation(args[0])
 	if err != nil {
 		return err
 	}

@@ -11,10 +11,6 @@ type RespShallowLocations struct {
 	} `json:"results"`
 }
 
-type RespDeepLocations struct {
-
-}
-
 type RespDeepLocation struct {
 	ID                   int    `json:"id"`
 	Name                 string `json:"name"`
